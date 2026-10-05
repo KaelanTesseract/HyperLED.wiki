@@ -1,0 +1,1 @@
+HyperLED is open source ([EUPL-1.2](https://github.com/KaelanTesseract/HyperLED/blob/main/LICENSE)) · [Source code](https://github.com/KaelanTesseract/HyperLED) · [Issues](https://github.com/KaelanTesseract/HyperLED/issues) · HyperLED ist Open Source
