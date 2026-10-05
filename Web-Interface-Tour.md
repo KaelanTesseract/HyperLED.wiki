@@ -4,9 +4,13 @@ The whole control of HyperLED is one web page that the ESP32 serves itself. It w
 
 The menu has five areas: **Light**, **Scenes**, **Panel**, **Devices** and **Settings**.
 
-| On a phone | On a computer |
-|---|---|
-| ![Light page on a phone](images/en-light-mobile.png) | ![Light page on a computer](images/en-light.png) |
+**On a computer** (the menu is on the left):
+
+![Light page on a computer](images/en-light.png)
+
+**On a phone** (the menu is at the bottom):
+
+<img src="images/en-light-mobile.png" alt="Light page on a phone" width="320">
 
 The round **power button** at the top right switches **all** segments on or off.
 

@@ -7,7 +7,7 @@ Für den ersten Aufbau mit einem LED-Streifen brauchst du nur wenig. Diese Seite
 | Teil | Worauf du achten solltest | Wozu |
 |---|---|---|
 | **Controller-Board** | Ein **ESP32-S3** mit mindestens **4 MB Flash**. HyperLED wird auf dem *Waveshare ESP32-S3-Zero* entwickelt und getestet (4 MB Flash, 2 MB PSRAM). | Das ist das „Gehirn“. Es führt HyperLED und die Weboberfläche aus. |
-| **LED-Streifen** | **WS2812B**, 5 V, einzeln ansteuerbar („NeoPixel“). Auch gut: WS2813, WS2815 (12 V). | Das Licht. Andere Typen gehen auch, siehe unten. |
+| **LED-Streifen** | **WS2812B**, 5 V, einzeln ansteuerbar („NeoPixel“) ist der leichte Einstieg. Auch gut: WS2813, WS2815 (12 V). | Das Licht. Viele andere Typen gehen auch, siehe die vollständige Liste unten. |
 | **Netzteil** | Passende Spannung für deinen Streifen (5 V bei WS2812B) und **genug Strom** (siehe unten). | Die LEDs brauchen viel mehr Strom, als der ESP32 liefern kann. |
 | **USB-Kabel** | Ein Datenkabel (nicht „nur laden“), passend zu deinem Board. | Um die Firmware einmal aufzuspielen. |
 | **Widerstand** | Etwa 330 Ω (220 bis 470 Ω sind in Ordnung). | Schützt den Datenpin. |
@@ -30,7 +30,57 @@ HyperLED ist für den **ESP32-S3** gebaut und nur darauf getestet. Andere ESP32-
 
 ## Welche LEDs?
 
-HyperLED unterstützt viele Typen. Die **WS281x-Familie** (WS2812B, WS2813, WS2815) ist auf echter Hardware getestet und die beste Wahl zum Einstieg. Weitere Typen unterstützt der Code, sie sind aber noch nicht auf Hardware getestet: SK6812 (auch RGBW), APA102/SK9822, WS2801, LPD8806, LPD6803, P9813, TM1814, TM1914, WS2805, SM16825 und mehr, dazu einfache **An/Aus**-Kanäle und **PWM** (1 bis 5 analoge Kanäle, zum Beispiel einfarbige oder Farbtemperatur-Streifen).
+Den Typ wählst du in der Weboberfläche unter **Geräte → LED-Hardware → LED-Typ** (siehe [Erstes Licht](Erstes-Licht)). **WS2812B** (der Eintrag „WS281x“) ist die übliche Wahl und der beste Einstieg: Dieser Typ ist auf echter Hardware getestet. HyperLED unterstützt noch viele weitere. Das ist die vollständige Liste, in der Reihenfolge der Auswahlliste.
+
+**Digitale LEDs (1-Wire)**: eine Datenleitung
+
+| Eintrag in der Liste | Typische Streifen | Stand |
+|---|---|---|
+| **WS281x** | WS2812B, WS2813, WS2815 (12 V), WS2811 und Nachbauten; RGB | ✅ getestet |
+| **SK6812/WS2814 RGBW** | Streifen mit zusätzlicher weißer LED | ⚠️ noch nicht auf Hardware getestet |
+| **TM1814** | RGBW-Streifen | ⚠️ noch nicht auf Hardware getestet |
+| **400kHz** | ältere Streifen mit 400-kHz-Zeitverhalten | ⚠️ noch nicht auf Hardware getestet |
+| **TM1829** | RGB | ⚠️ noch nicht auf Hardware getestet |
+| **UCS8903** | RGB | ⚠️ noch nicht auf Hardware getestet |
+| **APA106/PL9823** | RGB-Pixel-LEDs | ⚠️ noch nicht auf Hardware getestet |
+| **TM1914** | RGB | ⚠️ noch nicht auf Hardware getestet |
+| **FW1906 GRBCW** | RGB plus kaltweiß und warmweiß | ⚠️ noch nicht auf Hardware getestet |
+| **UCS8904 RGBW** | RGBW | ⚠️ noch nicht auf Hardware getestet |
+| **SM16825 RGBCW** | RGB plus kaltweiß und warmweiß | ⚠️ noch nicht auf Hardware getestet |
+| **WS2811 White** | einfarbig weiße Streifen | ⚠️ noch nicht auf Hardware getestet |
+| **WS281x WWA** | weiße Streifen mit Warmweiß, Kaltweiß und Bernstein | ⚠️ noch nicht auf Hardware getestet |
+| **WS2805 RGBCW** | RGB plus kaltweiß und warmweiß (12 V) | ⚠️ noch nicht auf Hardware getestet |
+
+**Digitale LEDs (SPI / 2-Wire)**: eine Daten- und eine Taktleitung
+
+| Eintrag in der Liste | Typische Streifen | Stand |
+|---|---|---|
+| **WS2801** | ältere RGB-Streifen | ⚠️ noch nicht auf Hardware getestet |
+| **APA102** | APA102, SK9822 („DotStar“) | ⚠️ noch nicht auf Hardware getestet |
+| **LPD8806** | RGB | ⚠️ noch nicht auf Hardware getestet |
+| **LPD6803** | RGB | ⚠️ noch nicht auf Hardware getestet |
+| **PP9813** | P9813 / PP9813 | ⚠️ noch nicht auf Hardware getestet |
+
+**Analoge / einfache LEDs (PWM)**: kein Datensignal; der ESP32 dimmt jeden Farbkanal selbst, meist über einen Treiber oder MOSFETs
+
+| Eintrag in der Liste | Was er ansteuert | Stand |
+|---|---|---|
+| **On/Off** | eine Lampe oder ein Relais, das nur schaltet | ⚠️ noch nicht auf Hardware getestet |
+| **PWM White** | ein Kanal, einfarbige Streifen | ⚠️ noch nicht auf Hardware getestet |
+| **PWM CCT** | zwei Kanäle: kaltweiß und warmweiß | ⚠️ noch nicht auf Hardware getestet |
+| **PWM RGB** | drei Kanäle | ⚠️ noch nicht auf Hardware getestet |
+| **PWM RGBW** | vier Kanäle | ⚠️ noch nicht auf Hardware getestet |
+| **PWM RGB+CCT** | fünf Kanäle | ⚠️ noch nicht auf Hardware getestet |
+
+**Scan-Matrix-Panels**
+
+| Eintrag in der Liste | Was er ansteuert | Stand |
+|---|---|---|
+| **HUB75** | HUB75-LED-Panels, zum Beispiel 64 × 64; stell den **Treiber-Chip** auf *Generic* (die meisten Panels), FM6126A, ICN2038S, FM6124, MBI5124 oder DP3246, wenn du Geisterbilder oder Flackern siehst | ✅ getestet (Generic) |
+
+„Noch nicht auf Hardware getestet“ heißt: Der Treiber wurde gegen die Bibliothek und das Datenblatt geprüft, aber noch niemand hat ihn an einem echten Streifen laufen lassen. Wenn du einen ausprobierst, sag uns das bitte in einem [Issue](https://github.com/KaelanTesseract/HyperLED/issues), mit dem genauen Streifen, den du benutzt hast.
+
+Bei 12-V- und 24-V-Streifen, bei denen sich mehrere LEDs einen Chip teilen (zum Beispiel WS2805), ist die Einstellung **LEDs pro Chip** wichtig; siehe [Erstes Licht](Erstes-Licht).
 
 LED-**Panels** (HUB75, zum Beispiel 64 × 64) werden mit einer festen Pinbelegung angeschlossen, die dir die Weboberfläche zeigt; siehe [Panels und Elemente](Panels-und-Elemente) und [Mehrere Geräte](Mehrere-Geraete) (ein Panel kann auf einem eigenen Board laufen, einem Slave).
 

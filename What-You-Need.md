@@ -7,7 +7,7 @@ For a first setup with one LED strip you need very little. This page lists the p
 | Part | What to look for | Why |
 |---|---|---|
 | **Controller board** | An **ESP32-S3** with at least **4 MB flash**. HyperLED is developed and tested on the *Waveshare ESP32-S3-Zero* (4 MB flash, 2 MB PSRAM). | This is the "brain". It runs HyperLED and its web interface. |
-| **LED strip** | **WS2812B**, 5 V, individually addressable ("NeoPixel"). Also fine: WS2813, WS2815 (12 V). | The lights. Other types work too, see below. |
+| **LED strip** | **WS2812B**, 5 V, individually addressable ("NeoPixel") is the easy start. Also fine: WS2813, WS2815 (12 V). | The lights. Many other types work too, see the full list below. |
 | **Power supply** | The right voltage for your strip (5 V for WS2812B) and **enough current** (see below). | The LEDs need far more power than the ESP32 can give. |
 | **USB cable** | A data cable (not "charge only"), matching your board. | To flash the firmware once. |
 | **Resistor** | About 330 Ω (anything from 220 to 470 Ω is fine). | Protects the data pin. |
@@ -30,7 +30,57 @@ HyperLED is built for the **ESP32-S3** and only tested on it. Other ESP32 chips 
 
 ## Which LEDs?
 
-HyperLED supports many types. The **WS281x family** (WS2812B, WS2813, WS2815) is tested on real hardware and the best choice to start. Further types are supported by the code but not yet tested on hardware: SK6812 (also RGBW), APA102/SK9822, WS2801, LPD8806, LPD6803, P9813, TM1814, TM1914, WS2805, SM16825 and more, plus simple **on/off** and **PWM** (1 to 5 analog channels, for example single-colour or colour-temperature strips).
+You choose the type in the web interface under **Devices → LED hardware → LED type** (see [First light](First-Light)). **WS2812B** (the "WS281x" entry) is the usual choice and the best one to start with: it is the type that has been tested on real hardware. HyperLED supports many more. This is the complete list, in the order of the drop-down list.
+
+**Digital LEDs (1-Wire)**: one data wire
+
+| Entry in the list | Typical strips | Status |
+|---|---|---|
+| **WS281x** | WS2812B, WS2813, WS2815 (12 V), WS2811 and clones; RGB | ✅ tested |
+| **SK6812/WS2814 RGBW** | strips with an extra white LED | ⚠️ not yet tested on hardware |
+| **TM1814** | RGBW strips | ⚠️ not yet tested on hardware |
+| **400kHz** | older strips with 400 kHz timing | ⚠️ not yet tested on hardware |
+| **TM1829** | RGB | ⚠️ not yet tested on hardware |
+| **UCS8903** | RGB | ⚠️ not yet tested on hardware |
+| **APA106/PL9823** | RGB pixel LEDs | ⚠️ not yet tested on hardware |
+| **TM1914** | RGB | ⚠️ not yet tested on hardware |
+| **FW1906 GRBCW** | RGB plus cold and warm white | ⚠️ not yet tested on hardware |
+| **UCS8904 RGBW** | RGBW | ⚠️ not yet tested on hardware |
+| **SM16825 RGBCW** | RGB plus cold and warm white | ⚠️ not yet tested on hardware |
+| **WS2811 White** | single-colour white strips | ⚠️ not yet tested on hardware |
+| **WS281x WWA** | white strips with warm white, cold white and amber | ⚠️ not yet tested on hardware |
+| **WS2805 RGBCW** | RGB plus cold and warm white (12 V) | ⚠️ not yet tested on hardware |
+
+**Digital LEDs (SPI / 2-Wire)**: a data and a clock wire
+
+| Entry in the list | Typical strips | Status |
+|---|---|---|
+| **WS2801** | older RGB strips | ⚠️ not yet tested on hardware |
+| **APA102** | APA102, SK9822 ("DotStar") | ⚠️ not yet tested on hardware |
+| **LPD8806** | RGB | ⚠️ not yet tested on hardware |
+| **LPD6803** | RGB | ⚠️ not yet tested on hardware |
+| **PP9813** | P9813 / PP9813 | ⚠️ not yet tested on hardware |
+
+**Analog / simple LEDs (PWM)**: no data signal; the ESP32 dims each colour channel itself, usually through a driver or MOSFETs
+
+| Entry in the list | What it drives | Status |
+|---|---|---|
+| **On/Off** | a lamp or relay that only switches | ⚠️ not yet tested on hardware |
+| **PWM White** | one channel, single-colour strips | ⚠️ not yet tested on hardware |
+| **PWM CCT** | two channels: cold and warm white | ⚠️ not yet tested on hardware |
+| **PWM RGB** | three channels | ⚠️ not yet tested on hardware |
+| **PWM RGBW** | four channels | ⚠️ not yet tested on hardware |
+| **PWM RGB+CCT** | five channels | ⚠️ not yet tested on hardware |
+
+**Scan matrix panels**
+
+| Entry in the list | What it drives | Status |
+|---|---|---|
+| **HUB75** | HUB75 LED panels, for example 64 × 64; set the **driver chip** to *Generic* (most panels), FM6126A, ICN2038S, FM6124, MBI5124 or DP3246 if you see ghosting or flicker | ✅ tested (generic) |
+
+"Not yet tested on hardware" means the driver was checked against the library and the data sheet, but nobody has run it on a real strip yet. If you try one, please tell us in an [issue](https://github.com/KaelanTesseract/HyperLED/issues), with the exact strip you used.
+
+For 12 V and 24 V strips in which several LEDs share one chip (for example WS2805), the setting **LEDs per chip** matters; see [First light](First-Light).
 
 LED **panels** (HUB75, for example 64 × 64) are connected with a fixed pinout that the web interface shows you; see [Panels and elements](Panels-and-Elements) and [Several devices](Several-Devices) (a panel can run on a board of its own, a Slave).
 

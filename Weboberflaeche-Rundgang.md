@@ -4,9 +4,13 @@ Die ganze Steuerung von HyperLED ist eine Webseite, die der ESP32 selbst auslief
 
 Das Menü hat fünf Bereiche: **Licht**, **Szenen**, **Panel**, **Geräte** und **Einstellungen**.
 
-| Auf dem Handy | Auf dem Computer |
-|---|---|
-| ![Lichtseite auf dem Handy](images/de-light-mobile.png) | ![Lichtseite auf dem Computer](images/de-light.png) |
+**Auf dem Computer** (das Menü liegt links):
+
+![Lichtseite auf dem Computer](images/de-light.png)
+
+**Auf dem Handy** (das Menü liegt unten):
+
+<img src="images/de-light-mobile.png" alt="Lichtseite auf dem Handy" width="320">
 
 Der runde **Power-Knopf** oben rechts schaltet **alle** Segmente ein oder aus.
 
