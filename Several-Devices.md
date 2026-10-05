@@ -55,7 +55,7 @@ Home Assistant shows for each Slave whether it is connected and which firmware i
 - One power supply per strip or panel. Always connect the **grounds** of power supplies that belong together.
 - For many LEDs per board, think about the power: each Slave has its own limit, see [First light](First-Light). If a Slave's LEDs run from the Master's supply, switch on **Draws power from this device** in the segment.
 - Slaves with older firmware keep working. They receive pixels from the Master for things they cannot do themselves.
-- Plugin scripts (Lua) can run on a Slave too, with Slave firmware 0.3.000 and later; see [Plugins](Plugins).
+- Plugin scripts (Lua) can run on a Slave too, with Slave firmware 0.3.000 and later (0.3.001 for plugins with many settings, like the Klipper status display); see [Plugins](Plugins).
 
 ## Next step
 

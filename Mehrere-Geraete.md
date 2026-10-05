@@ -55,7 +55,7 @@ Home Assistant zeigt für jeden Slave, ob er verbunden ist und welche Firmware e
 - Ein Netzteil pro Streifen oder Panel. Verbinde immer die **Massen** zusammengehöriger Netzteile.
 - Bei vielen LEDs pro Board denk an den Strom: Jeder Slave hat seine eigene Grenze, siehe [Erstes Licht](Erstes-Licht). Laufen die LEDs eines Slaves aus dem Netzteil des Masters, schalte im Segment **Zieht Strom von diesem Gerät** ein.
 - Slaves mit älterer Firmware funktionieren weiter. Sie bekommen vom Master Pixel für das, was sie selbst nicht können.
-- Plugin-Skripte (Lua) laufen auch auf einem Slave, mit Slave-Firmware 0.3.000 und neuer; siehe [Plugins](Plugins-nutzen).
+- Plugin-Skripte (Lua) laufen auch auf einem Slave, mit Slave-Firmware 0.3.000 und neuer (0.3.001 für Plugins mit vielen Einstellungen, wie die Klipper-Statusanzeige); siehe [Plugins](Plugins-nutzen).
 
 ## Nächster Schritt
 
