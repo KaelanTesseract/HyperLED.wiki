@@ -12,7 +12,7 @@ When a new version is available, press **Install update**. The controller downlo
 
 **Your scenes, playlist, schedules and pictures are kept.**
 
-> The update files are the `firmware.bin` and `littlefs.bin` in the [Releases](https://github.com/KaelanTesseract/HyperLED/releases) of the repository. The controller fetches them on its own; you do not need to download anything.
+> The update files are the `firmware-esp32s3.bin` (the firmware for your chip) and `littlefs.bin` in the [Releases](https://github.com/KaelanTesseract/HyperLED/releases) of the repository. The controller fetches them on its own; you do not need to download anything.
 
 Updates also work from Home Assistant, through the *Firmware* entity (see [Home Assistant and MQTT](Home-Assistant-and-MQTT)).
 
@@ -20,7 +20,7 @@ If an update is refused because the new firmware no longer fits into the update 
 
 ## Local update (from your computer)
 
-Under **Local Update** you can upload a `firmware.bin` or `littlefs.bin` file from your computer, for example when your controller has no internet. Download the files from the [Releases](https://github.com/KaelanTesseract/HyperLED/releases), choose a file and press **Upload Firmware**.
+Under **Local Update** you can upload a `firmware-esp32s3.bin` or `littlefs.bin` file from your computer, for example when your controller has no internet. Download the files from the [Releases](https://github.com/KaelanTesseract/HyperLED/releases), choose a file and press **Upload Firmware**.
 
 ## Update the Slaves
 
