@@ -12,7 +12,7 @@ Ist eine neue Version da, drück **Update installieren**. Der Controller lädt d
 
 **Deine Szenen, Playlist, Zeitpläne und Bilder bleiben erhalten.**
 
-> Die Update-Dateien sind `firmware-esp32s3.bin` (die Firmware für deinen Chip) und `littlefs.bin` in den [Releases](https://github.com/KaelanTesseract/HyperLED/releases) des Repositorys. Der Controller holt sie selbst; du musst nichts herunterladen.
+> Die Update-Dateien sind `firmware-esp32s3.bin` und `littlefs-esp32s3.bin` (die Dateien für deinen Chip) in den [Releases](https://github.com/KaelanTesseract/HyperLED/releases) des Repositorys. Der Controller holt sie selbst; du musst nichts herunterladen.
 
 Updates gehen auch aus Home Assistant, über die Entität *Firmware* (siehe [Home Assistant und MQTT](Home-Assistant-und-MQTT)).
 
@@ -20,7 +20,7 @@ Wird ein Update abgelehnt, weil die neue Firmware nicht mehr in den Update-Platz
 
 ## Lokales Update (vom Computer)
 
-Unter **Lokales Update** kannst du eine Datei `firmware-esp32s3.bin` oder `littlefs.bin` von deinem Computer hochladen, zum Beispiel wenn dein Controller kein Internet hat. Lade die Dateien aus den [Releases](https://github.com/KaelanTesseract/HyperLED/releases) herunter, wähle eine Datei und drück **Firmware hochladen**.
+Unter **Lokales Update** kannst du eine Datei `firmware-esp32s3.bin` oder `littlefs-esp32s3.bin` von deinem Computer hochladen, zum Beispiel wenn dein Controller kein Internet hat. Lade die Dateien aus den [Releases](https://github.com/KaelanTesseract/HyperLED/releases) herunter, wähle eine Datei und drück **Firmware hochladen**.
 
 ## Die Slaves aktualisieren
 

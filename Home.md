@@ -6,7 +6,7 @@
 
 **HyperLED** turns a small ESP32-S3 board into a smart controller for addressable LED strips and LED panels. You control it from any phone, tablet or computer in your home network - **no cloud, no account, no app needed**. It has about 30 effects, scenes, schedules, clocks and weather for LED panels, Home Assistant support and a plugin system.
 
-This wiki walks you through everything you need, from buying parts to smart-home automations. It describes **version 0.3.002**.
+This wiki walks you through everything you need, from buying parts to smart-home automations. It describes **version 0.3.003**.
 
 ## Where do I start?
 
