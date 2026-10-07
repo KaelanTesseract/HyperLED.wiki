@@ -76,6 +76,7 @@ Für jedes Segment stellst du ein:
 | **Name** | Ein beliebiger Name. |
 | **Start / Stop** | Die erste und die letzte LED des Segments. Die Nummerierung läuft über alle Geräte durch: Hat dieses Gerät 124 LEDs, ist die erste LED eines Slaves die Nummer 125. |
 | **Zieht Strom von diesem Gerät** | Nur für Segmente auf einem Slave. Schalte es ein, wenn die LEDs des Slaves aus dem Netzteil dieses Geräts versorgt werden, damit der Helligkeitsbegrenzer sie mitzählt. |
+| **Strombegrenzung des Slaves (mA)** | Nur für Segmente auf einem Slave mit eigenem Netzteil (das Kästchen darüber ist aus). Trage ein, wie viel Strom dieses Netzteil liefern kann, und die Helligkeit wird gesenkt, bevor er überschritten wird; **0** heißt keine Grenze. Hat ein Slave mehrere Segmente, zählen sie zusammen gegen den kleinsten Wert. |
 
 Mit **+ Hinzufügen** legst du ein neues Segment an, mit dem **Papierkorb** löschst du eines. **Segmente speichern und anwenden** übernimmt deine Änderungen.
 

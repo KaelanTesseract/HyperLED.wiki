@@ -85,7 +85,7 @@ HUB75 panels use a fixed pinout with 14 signals. The web interface shows it as s
 
 ## Protect against overload: the brightness limiter
 
-HyperLED can limit the total current for you (*Automatic Brightness Limiter*, see [First light](First-Light)). Tell it how much current your power supply can deliver, and it lowers the brightness before the supply is overloaded. This also protects thin wires.
+HyperLED can limit the total current for you (*Automatic Brightness Limiter*, see [First light](First-Light)). Tell it how much current your power supply can deliver, and it lowers the brightness before the supply is overloaded. This also protects thin wires. A Slave with its own power supply has its own limit: set it per segment (*Segments → Slave current limit*).
 
 ## Next step
 

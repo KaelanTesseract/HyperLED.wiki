@@ -6,7 +6,7 @@
 
 **HyperLED** macht aus einem kleinen ESP32-S3-Board eine smarte Steuerung für adressierbare LED-Streifen und LED-Panels. Bedient wird sie von jedem Handy, Tablet oder Computer im Heimnetz: **keine Cloud, kein Konto, keine App nötig**. HyperLED hat rund 30 Effekte, Szenen, Zeitpläne, Uhr und Wetter für LED-Panels, Home-Assistant-Anbindung und ein Plugin-System.
 
-Dieses Wiki führt dich durch alles, was du brauchst, vom Einkauf der Teile bis zur Smart-Home-Automatisierung. Es beschreibt die **Version 0.3.003**.
+Dieses Wiki führt dich durch alles, was du brauchst, vom Einkauf der Teile bis zur Smart-Home-Automatisierung. Es beschreibt die **Version 0.3.006**.
 
 ## Wo fange ich an?
 

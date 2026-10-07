@@ -13,7 +13,7 @@ Die Verbindung heißt **HyperBus**. Sie funktioniert auf zwei Arten, und ein Sla
 |---|---|---|
 | **Wie** | eine Datenleitung plus gemeinsame Masse | Funk, kein Kabel |
 | **Vorteil** | am zuverlässigsten und schnellsten | gar keine Verkabelung, nur Strom |
-| **Verdrahtung** | Master **TX = GPIO 17** → Slave **RX = GPIO 16**, plus **GND** an **GND** | keine |
+| **Verdrahtung** | Master **TX = GPIO 17** → Slave **RX = GPIO 16**, plus **GND** an **GND**. Ein **ESP32-C6**-Slave wird gerade verdrahtet: Master-TX **GPIO 17** → C6 **GPIO 17 (RX)**, Master-RX GPIO 16 ← C6 **GPIO 16 (TX)** | keine |
 
 Slaves mit Kabelverbindung können die Daten an weitere Slaves weiterreichen (eine Kette). Beim Start prüft ein Slave, ob ein Kabel angeschlossen ist; wenn nicht, nutzt er den Funk. Er merkt sich seine Wahl.
 

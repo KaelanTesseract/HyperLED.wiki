@@ -13,7 +13,7 @@ The connection between them is called **HyperBus**. It works in two ways, and a 
 |---|---|---|
 | **How** | a data wire plus a common ground | radio, no wire |
 | **Pro** | the most reliable and fastest | no wiring at all, power only |
-| **Wiring** | Master **TX = GPIO 17** → Slave **RX = GPIO 16**, plus **GND** to **GND** | none |
+| **Wiring** | Master **TX = GPIO 17** → Slave **RX = GPIO 16**, plus **GND** to **GND**. An **ESP32-C6** Slave is wired straight: Master TX **GPIO 17** → C6 **GPIO 17 (RX)**, Master RX GPIO 16 ← C6 **GPIO 16 (TX)** | none |
 
 Slaves with a wired connection can pass the data on to further Slaves (a chain). On start, a Slave checks whether a cable is connected; if not, it uses the radio. It remembers its choice.
 

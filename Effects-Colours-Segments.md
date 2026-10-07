@@ -76,6 +76,7 @@ For every segment you set:
 | **Name** | Any name you like. |
 | **Start / Stop** | The first and last LED of the segment. The numbering is continuous over all devices: if this device has 124 LEDs, a Slave's first LED is number 125. |
 | **Draws power from this device** | Only for segments on a Slave. Switch it on if the Slave's LEDs are powered from this device's power supply, so the brightness limiter counts them. |
+| **Slave current limit (mA)** | Only for segments on a Slave that has a power supply of its own (the box above is off). Enter how much current that supply can deliver, and the brightness is lowered before it is exceeded; **0** means no limit. If a Slave has several segments they count together, against the smallest value. |
 
 Use **+ Add** for a new segment and the **bin** icon to delete one. Press **Save and apply segments** to apply your changes.
 

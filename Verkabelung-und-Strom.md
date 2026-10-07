@@ -85,7 +85,7 @@ HUB75-Panels haben eine feste Pinbelegung mit 14 Signalen. Die Weboberfläche ze
 
 ## Vor Überlast schützen: der Helligkeitsbegrenzer
 
-HyperLED kann den Gesamtstrom für dich begrenzen (*Automatischer Helligkeitsbegrenzer*, siehe [Erstes Licht](Erstes-Licht)). Sag ihm, wie viel Strom dein Netzteil liefern kann, und es senkt die Helligkeit, bevor das Netzteil überlastet wird. Das schützt auch dünne Leitungen.
+HyperLED kann den Gesamtstrom für dich begrenzen (*Automatischer Helligkeitsbegrenzer*, siehe [Erstes Licht](Erstes-Licht)). Sag ihm, wie viel Strom dein Netzteil liefern kann, und es senkt die Helligkeit, bevor das Netzteil überlastet wird. Das schützt auch dünne Leitungen. Ein Slave mit eigenem Netzteil hat eine eigene Grenze: Stell sie je Segment ein (*Segmente → Strombegrenzung des Slaves*).
 
 ## Nächster Schritt
 

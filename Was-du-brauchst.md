@@ -21,7 +21,7 @@ Außerdem brauchst du für die Erstinstallation einen **Computer** (Windows, mac
 
 ## Welcher ESP32?
 
-HyperLED ist für den **ESP32-S3** gebaut und nur darauf getestet. Andere ESP32-Chips könnten theoretisch laufen, brauchen aber Änderungen im Code. Mehr dazu steht in [Hardware Setup](https://github.com/KaelanTesseract/HyperLED/blob/main/docs/de/03_Hardware_Setup.md) im Repository. Die Anforderungen in Kürze:
+HyperLED ist für den **ESP32-S3** gebaut und überwiegend darauf getestet. Der **Slave** läuft auch auf dem **ESP32-C6** (zum Beispiel dem *ESP32-C6 Super Mini*); das ist neu und wird noch getestet, siehe [Mehrere Geräte](Mehrere-Geraete). Andere ESP32-Chips könnten theoretisch laufen, brauchen aber Änderungen im Code. Mehr dazu steht in [Hardware Setup](https://github.com/KaelanTesseract/HyperLED/blob/main/docs/de/03_Hardware_Setup.md) im Repository. Die Anforderungen in Kürze:
 
 - WLAN (2,4 GHz) und ESP-NOW
 - mindestens 4 MB Flash (zwei Update-Plätze plus Dateisystem)
