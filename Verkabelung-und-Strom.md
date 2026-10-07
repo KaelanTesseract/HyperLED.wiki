@@ -13,7 +13,8 @@ Gute Verkabelung entscheidet, ob deine LEDs ruhig laufen oder flackern. Es ist n
 | Netzteil **+5 V** | Streifen **+5 V** | dick |
 | Netzteil **GND** | Streifen **GND** | dick |
 | Netzteil **GND** | ESP32 **GND** | dünn (das ist die „gemeinsame Masse“) |
-| ESP32 **GPIO 4** | Streifen **DIN** (Dateneingang), über einen **330-Ω-Widerstand** | dünn |
+| ESP32 **GPIO 4** | Streifen **DIN** (Dateneingang), über einen **330-Ω-Widerstand** nahe am Streifen. **Mit Pegelwandler** (siehe unten): GPIO 4 → Eingang **A** des Pegelwandlers, Ausgang **Y** → Widerstand → **DIN** | dünn |
+| *(optional)* Pegelwandler **74AHCT125** | **VCC** an +5 V, **GND** an GND, **OE** an GND (schaltet den Kanal frei); unbenutzte Eingänge an GND | dünn |
 | Kondensator **1000 µF** | an **+5 V und GND** des Streifens, nahe am Streifenanfang | auf die Polung achten: Der Streifen am Kondensator kennzeichnet **Minus** |
 
 Der ESP32 selbst wird getrennt versorgt, zum Beispiel per USB aus einem Ladegerät oder vom Computer.
@@ -27,9 +28,11 @@ Das solltest du prüfen:
 
 ## Wozu Widerstand, Kondensator und Pegelwandler?
 
-1. Der **Widerstand (etwa 330 Ω)** in der Datenleitung, nahe am ESP32, schützt den Pin vor Spannungsspitzen.
+1. Der **Widerstand (etwa 330 Ω)** in der Datenleitung, nahe an der ersten LED des Streifens, beruhigt das Signal und schützt die erste LED vor Spannungsspitzen.
 2. Der **Kondensator (1000 µF)** am Stromeingang fängt den Stromstoß beim Einschalten des Streifens ab.
 3. Der **Pegelwandler (74AHCT125)**: Der ESP32 sendet Daten mit **3,3 V**, WS2812B-Streifen erwarten offiziell **5 V**. Oft geht es auch ohne Pegelwandler. Wenn deine LEDs **flackern oder zufällige Pixel zeigen**, behebt ein Pegelwandler das in den meisten Fällen.
+
+   Der 74AHCT125 ist ein kleiner Chip mit vier unabhängigen Kanälen; du benutzt nur **einen**. Er wird mit den **5 V** des Streifens versorgt und macht aus dem 3,3-V-Signal des ESP32 ein sauberes 5-V-Signal. Im Schaltbild: Pin 1 (**OE**) an GND, Pin 2 (**A**) von GPIO 4, Pin 3 (**Y**) zum Widerstand und weiter an **DIN**, Pin 7 an GND, Pin 14 an +5 V; die Eingänge der drei unbenutzten Kanäle (Pins 5, 9, 12) legst du auf GND. Achte auf den Typ **AHCT** (ein normaler 74HC125 erreicht aus 3,3 V keine zuverlässigen 5-V-Pegel). Fertige Pegelwandler-Platinen mit einem oder vier Kanälen gehen genauso.
 
 ## Strom bei langen Streifen: an mehreren Stellen einspeisen
 

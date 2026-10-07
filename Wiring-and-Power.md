@@ -13,7 +13,8 @@ Good wiring decides whether your LEDs run smoothly or flicker. It is not hard: *
 | Power supply **+5 V** | strip **+5 V** | thick |
 | Power supply **GND** | strip **GND** | thick |
 | Power supply **GND** | ESP32 **GND** | thin (this is the "common ground") |
-| ESP32 **GPIO 4** | strip **DIN** (data in), through a **330 Ω resistor** | thin |
+| ESP32 **GPIO 4** | strip **DIN** (data in), through a **330 Ω resistor** close to the strip. **With a level shifter** (see below): GPIO 4 → shifter input **A**, shifter output **Y** → resistor → **DIN** | thin |
+| *(optional)* Level shifter **74AHCT125** | **VCC** to +5 V, **GND** to GND, **OE** to GND (enables the channel); unused inputs to GND | thin |
 | Capacitor **1000 µF** | across the strip's **+5 V and GND**, close to the strip's start | mind the polarity: the stripe on the capacitor marks the **minus** side |
 
 The ESP32 itself is powered separately, for example by USB from a charger or from your computer.
@@ -27,9 +28,11 @@ Things to check:
 
 ## Why the resistor, capacitor and level shifter?
 
-1. **Resistor (about 330 Ω)** in the data line, close to the ESP32, protects the pin from voltage spikes.
+1. **Resistor (about 330 Ω)** in the data line, close to the first LED of the strip, calms the signal and protects the first LED from voltage spikes.
 2. **Capacitor (1000 µF)** across the power input buffers the current spike when the strip switches on.
 3. **Level shifter (74AHCT125)**: the ESP32 sends data at **3.3 V**, while WS2812B strips officially expect **5 V**. It often works without a level shifter. If your LEDs **flicker or show random pixels**, a level shifter fixes it in most cases.
+
+   The 74AHCT125 is a small chip with four independent channels; you only use **one**. It is powered with the strip's **5 V**, so it turns the ESP32's 3.3 V signal into a clean 5 V signal. In the diagram: pin 1 (**OE**) to GND, pin 2 (**A**) from GPIO 4, pin 3 (**Y**) to the resistor and on to **DIN**, pin 7 to GND, pin 14 to +5 V; tie the inputs of the three unused channels (pins 5, 9, 12) to GND. Make sure it is the **AHCT** type (a plain 74HC125 does not reach 5 V levels from 3.3 V reliably). Ready-made one-channel or four-channel level shifter boards work as well.
 
 ## Strip power: feed long strips from several points
 
